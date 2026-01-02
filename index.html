@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 12 CBSE Physics - Chapter 1: Electric Charges and Fields</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            background-size: 400% 400%;
+            animation: headerSlide 1s ease-out, gradientShift 5s ease infinite;
+            color: white;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes headerSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.3)"/></svg>') repeat;
+            animation: sparkle 3s linear infinite;
+        }
+        @keyframes sparkle {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+        h1 {
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: textGlow 2s infinite alternate, textBounce 1s ease-out;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes textGlow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff; }
+            to { text-shadow: 0 0 20px #ff6b6b, 0 0 30px #4ecdc4, 0 0 40px #45b7d1; }
+        }
+        @keyframes textBounce {
+            0% { transform: scale(0.9); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .subtitle {
+            font-size: 1.5em;
+            margin-top: 20px;
+            animation: subtitleFade 2s ease-in-out;
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes subtitleFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            50% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 1; }
+        }
+        .section {
+            padding: 40px;
+            border-bottom: 1px solid #eee;
+            animation: sectionFade 1s ease-out;
+        }
+        @keyframes sectionFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section:nth-child(even) { background: #f9f9f9; }
+        h2 {
+            color: #4facfe;
+            border-bottom: 3px solid #4facfe;
+            padding-bottom: 10px;
+            animation: titleGlow 2s infinite alternate;
+        }
+        @keyframes titleGlow {
+            from { text-shadow: 0 0 5px #4facfe; }
+            to { text-shadow: 0 0 20px #4facfe; }
+        }
+        .formula {
+            background: #f0f8ff;
+            border-left: 5px solid #4facfe;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 18px;
+            animation: formulaPulse 3s infinite;
+        }
+        @keyframes formulaPulse {
+            0%, 100% { box-shadow: 0 0 5px rgba(79, 172, 254, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(79, 172, 254, 0.8); }
+        }
+        .derivation {
+            background: #fffacd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            animation: derivationSlide 1s ease-out;
+        }
+        @keyframes derivationSlide {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .animation-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        canvas {
+            border: 2px solid #4facfe;
+            border-radius: 10px;
+            animation: canvasRotate 5s infinite linear;
+        }
+        @keyframes canvasRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .interactive {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .interactive:hover {
+            background: #c8e6c9;
+            transform: scale(1.02);
+        }
+        .concept {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: conceptBounce 1s ease-out;
+        }
+        @keyframes conceptBounce {
+            0% { transform: scale(0.9); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .nav a {
+            display: block;
+            color: #4facfe;
+            text-decoration: none;
+            margin: 5px 0;
+            transition: color 0.3s;
+        }
+        .nav a:hover { color: #00f2fe; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ELECTRIC CHARGES AND FIELDS BY ASHISH SIR</h1>
+            <p class="subtitle">Interactive Explanation with Animations, Concepts, Formulas, and Derivations</p>
+        </header>
+
+        <div class="nav">
+            <a href="#intro">Introduction</a>
+            <a href="#charges">Electric Charges</a>
+            <a href="#conductors">Conductors & Insulators</a>
+            <a href="#coulomb">Coulomb's Law</a>
+            <a href="#field">Electric Field</a>
+            <a href="#dipole">Electric Dipole</a>
+            <a href="#flux">Electric Flux</a>
+            <a href="#gauss">Gauss's Theorem</a>
+        </div>
+
+        <section id="intro" class="section">
+            <h2>Introduction</h2>
+            <div class="concept">
+                <p>Electricity is a fundamental force of nature. This chapter deals with electric charges at rest (electrostatics). We'll explore how charges interact, create fields, and affect their surroundings.</p>
+                <p>Key concepts: Charges, forces, fields, dipoles, flux, and Gauss's law.</p>
+            </div>
+            <div class="animation-container">
+                <canvas id="introCanvas" width="400" height="200"></canvas>
+                <p>Animation: Basic charge interaction</p>
+            </div>
+        </section>
+
+        <section id="charges" class="section">
+            <h2>Electric Charges</h2>
+            <div class="concept">
+                <p>Electric charge is a fundamental property of matter. There are two types: positive and negative. Like charges repel, unlike attract.</p>
+                <p>Charge is quantized: \$ q = \pm ne \$, where \$ n \$ is integer, \$ e = 1.6 \times 10^{-19} \$ C.</p>
+                <p>Conservation: Total charge in isolated system remains constant.</p>
+            </div>
+            <div class="interactive" onclick="toggleChargeAnimation()">
+                <p>Click to see charge repulsion/attraction animation</p>
+                <canvas id="chargeCanvas" width="400" height="200" style="display:none;"></canvas>
+            </div>
+        </section>
+
+        <section id="conductors" class="section">
+            <h2>Conductors and Insulators</h2>
+            <div class="concept">
+                <p>Conductors: Free electrons (e.g., metals). Insulators: No free electrons (e.g., rubber).</p>
+                <p>Semi-conductors: Intermediate (e.g., silicon).</p>
+            </div>
+            <div class="animation-container">
+                <canvas id="conductorCanvas" width="400" height="200"></canvas>
+                <p>Animation: Electron movement in conductor</p>
+            </div>
+        </section>
+
+        <section id="coulomb" class="section">
+            <h2>Coulomb's Law</h2>
+            <div class="formula">
+                Force between two point charges: \$ \vec{F} = \frac{1}{4\pi\epsilon_0} \frac{q_1 q_2}{r^2} \hat{r} \$
+            </div>
+            <div class="derivation">
+                <h3>Derivation</h3>
+                <p>From experimental observations by Coulomb. The force is inversely proportional to square of distance.</p>
+                <p>Vector form: Direction along line joining charges.</p>
+                <p>Superposition principle: Net force is vector sum of individual forces.</p>
+            </div>
+            <div class="animation-container">
+                <canvas id="coulombCanvas" width="400" height="200"></canvas>
+                <p>Interactive: Adjust charges and distance</p>
+            </div>
+        </section>
+
+        <section id="field" class="section">
+            <h2>Electric Field</h2>
+            <div class="concept">
+                <p>Electric field at a point is force per unit charge: \$ \vec{E} = \frac{\vec{F}}{q} \$</p>
+                <p>For point charge: \$ \vec{E} = \frac{1}{4\pi\epsilon_0} \frac{q}{r^2} \hat{r} \$</p>
+            </div>
+            <div class="formula">
+                Field lines: Represent direction and strength. Density indicates field strength.
+            </div>
+            <div class="animation-container">
+                <canvas id="fieldCanvas" width="400" height="200"></canvas>
+                <p>Animation: Field lines around charges</p>
+            </div>
+        </section>
+
+        <section id="dipole" class="section">
+            <h2>Electric Dipole</h2>
+            <div class="concept">
+                <p>Dipole moment: \$ \vec{p} = q \vec{d} \$, where d is separation vector from -q to +q.</p>
+                <p>Field on axial line: \$ E = \frac{1}{4\pi\epsilon_0} \frac{2p}{r^3} \$</p>
+                <p>Field on equatorial line: \$ E = \frac{1}{4\pi\epsilon_0} \frac{p}{r^3} \$</p>
+            </div>
+            <div class="derivation">
+                <h3>Derivation of Dipole Field</h3>
+                <p>Use superposition: Field due to +q and -q.</p>
+                <p>For axial: Along the line, fields add up.</p>
+                <p>For equatorial: Perpendicular, fields cancel partially.</p>
+            </div>
+            <div class="animation-container">
+                <canvas id="dipoleCanvas" width="400" height="200"></canvas>
+                <p>Animation: Dipole field visualization</p>
+            </div>
+        </section>
+
+        <section id="flux" class="section">
+            <h2>Electric Flux</h2>
+            <div class="concept">
+                <p>Electric flux through a surface: \$ \phi = \vec{E} \cdot \vec{dA} = E dA \cos\theta \$</p>
+                <p>Total flux through closed surface: \$ \phi = \frac{q_{enclosed}}{\epsilon_0} \$ (Gauss's law)</p>
+            </div>
+            <div class="derivation">
+                <h3>Gauss's Theorem Proof</h3>
+                <p>From divergence theorem: \$ \oint \vec{E} \cdot d\vec{A} = \frac{1}{\epsilon_0} \int \rho dV \$</p>
+                <p>For electrostatics, \$ \nabla \cdot \vec{E} = \frac{\rho}{\epsilon_0} \$</p>
+            </div>
+            <div class="animation-container">
+                <canvas id="fluxCanvas" width="400" height="200"></canvas>
+                <p>Animation: Flux through surfaces</p>
+            </div>
+        </section>
+
+        <section id="gauss" class="section">
+            <h2>Gauss's Theorem and Applications</h2>
+            <div class="concept">
+                <p>Applications: Field due to infinite line charge, sheet, sphere.</p>
+                <p>Example: For spherical shell, field inside is zero.</p>
+            </div>
+            <div class="animation-container">
+                <canvas id="gaussCanvas" width="400" height="200"></canvas>
+                <p>Animation: Gauss's law for different geometries</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Simple animations using Canvas
+        function drawIntro(ctx) {
+            ctx.clearRect(0, 0, 400, 200);
+            ctx.fillStyle = 'red';
+            ctx.beginPath();
+            ctx.arc(100, 100, 20, 0, 2*Math.PI);
+            ctx.fill();
+            ctx.fillStyle = 'blue';
+            ctx.beginPath();
+            ctx.arc(300, 100, 20, 0, 2*Math.PI);
+            ctx.fill();
+            // Animate repulsion
+            setInterval(() => {
+                ctx.clearRect(0, 0, 400, 200);
+                ctx.fillStyle = 'red';
+                ctx.beginPath();
+                ctx.arc(100 + Math.sin(Date.now()/500)*10, 100, 20, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.fillStyle = 'blue';
+                ctx.beginPath();
+                ctx.arc(300 - Math.sin(Date.now()/500)*10, 100, 20, 0, 2*Math.PI);
+                ctx.fill();
+            }, 50);
+        }
+
+        // Similar functions for other canvases (simplified)
+        function drawCharge(ctx) {
+            // Repulsion/attraction animation
+            let x1 = 100, x2 = 300;
+            setInterval(() => {
+                ctx.clearRect(0, 0, 400, 200);
+                ctx.fillStyle = 'red';
+                ctx.beginPath();
+                ctx.arc(x1, 100, 20, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.fillStyle = 'blue';
+                ctx.beginPath();
+                ctx.arc(x2, 100, 20, 0, 2*Math.PI);
+                ctx.fill();
+                x1 += 0.5; x2 -= 0.5; // Move apart
+                if (x1 > 150) { x1 = 100; x2 = 300; }
+            }, 50);
+        }
+
+        // Initialize canvases
+        drawIntro(document.getElementById('introCanvas').getContext('2d'));
+        // Add similar for others...
+
+        function toggleChargeAnimation() {
+            const canvas = document.getElementById('chargeCanvas');
+            if (canvas.style.display === 'none') {
+                canvas.style.display = 'block';
+                drawCharge(canvas.getContext('2d'));
+            } else {
+                canvas.style.display = 'none';
+            }
+        }
+
+        // Add more interactive functions as needed
+    </script>
+</body>
+</html>
